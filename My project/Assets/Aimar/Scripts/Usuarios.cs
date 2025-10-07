@@ -17,6 +17,14 @@ public class Usuarios : MonoBehaviour
     {
         
     }
+
+    public Usuarios(int edadUsuario, string nombreUsuario, int identificadorUsuario)
+    {
+        this.edadUsuario = edadUsuario;
+        this.nombreUsuario = nombreUsuario;
+        this.identificadorUsuario = identificadorUsuario;
+    }
+
     public string GetNombreDeUsuario()
     {
         return nombreUsuario;
