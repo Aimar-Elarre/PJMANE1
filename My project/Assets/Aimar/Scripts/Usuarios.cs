@@ -1,7 +1,7 @@
 using Unity.VisualScripting;
 using UnityEngine;
 
-public class Usuarios : MonoBehaviour
+public class Usuarios 
 {
     private int edadUsuario = 0;
     private string nombreUsuario;
