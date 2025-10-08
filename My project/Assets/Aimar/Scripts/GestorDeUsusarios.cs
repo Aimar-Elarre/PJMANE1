@@ -6,10 +6,11 @@ public class GestorDeUsusarios : MonoBehaviour
 {
     private static GestorDeUsusarios _instance;
     [SerializeField] private TMP_InputField TMP_InputField;
-    //[SerializeField] private Scrollbar scrollbar;
+    [SerializeField] private TMP_Text mensage;
     [SerializeField] private TMP_Dropdown dropdown;
     public static GestorDeUsusarios Instance;
-    
+    public List<Usuarios> usuarios = new List<Usuarios>();
+    public int cantidadaUsusarios = 0;
 
     protected virtual void Awake()
     {
@@ -25,26 +26,34 @@ public class GestorDeUsusarios : MonoBehaviour
             DontDestroyOnLoad(gameObject); // Optional: Keeps the instance across scenes
         }
     }
-
-    public List<Usuarios> usuarios = new List<Usuarios>();
-    public int cantidadaUsusarios = 0;
-
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
-    void Start()
-    {
-        
-    }
-
-    // Update is called once per frame
-    void Update()
-    {
-        
-    }
     public void CrearNuevoUsuario()
     {
-        Usuarios persona = new Usuarios(dropdown.value, TMP_InputField.text, cantidadaUsusarios);
-        usuarios.Add(persona);
-        Debug.Log("nombre " + persona.GetNombreDeUsuario() + " edad " + persona.GetEdad());
-        cantidadaUsusarios++;
+        if (dropdown.value != 0 && !string.IsNullOrWhiteSpace(TMP_InputField.text))
+        {
+            Usuarios persona = new Usuarios(dropdown.value, TMP_InputField.text, cantidadaUsusarios);
+            usuarios.Add(persona);
+            Debug.Log("nombre " + persona.GetNombreDeUsuario() + " edad " + persona.GetEdad());
+            cantidadaUsusarios++;
+        }
+        //else
+        //{
+
+        //}
+    }
+    public void EliminarUsuario(Usuarios usuario)
+    {
+
+    }
+    public Usuarios BuscarUsuario()
+    {
+        return null;
+    }
+    public void ListaUsuarios()
+    {
+
+    }
+    public void UsuarioMasMayor()
+    {
+
     }
 }
