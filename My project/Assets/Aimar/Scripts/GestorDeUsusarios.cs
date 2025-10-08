@@ -1,32 +1,19 @@
 using System.Collections.Generic;
 using UnityEngine;
 using TMPro;
+using UnityEngine.UI;
 public class GestorDeUsusarios : MonoBehaviour
 {
     private static GestorDeUsusarios _instance;
     [SerializeField] private TMP_InputField TMP_InputField;
-    public static GestorDeUsusarios Instance
-    {
-        get
-        {
-            if (_instance == null)
-            {
-                // Find existing instance in the scene
-                _instance = FindObjectOfType<GestorDeUsusarios>();
-
-                // If no instance exists, create a new one
-                if (_instance == null)
-                {
-                    GameObject singletonObject = new GameObject(typeof(GestorDeUsusarios).Name);
-                    _instance = singletonObject.AddComponent<GestorDeUsusarios>();
-                }
-            }
-            return _instance;
-        }
-    }
+    //[SerializeField] private Scrollbar scrollbar;
+    [SerializeField] private TMP_Dropdown dropdown;
+    public static GestorDeUsusarios Instance;
+    
 
     protected virtual void Awake()
     {
+        Instance = this;
         // Ensure only one instance exists
         if (_instance != null && _instance != this)
         {
@@ -55,8 +42,9 @@ public class GestorDeUsusarios : MonoBehaviour
     }
     public void CrearNuevoUsuario()
     {
-        Usuarios persona = new Usuarios(esdad, TMP_InputField.text, cantidadaUsusarios);
+        Usuarios persona = new Usuarios(dropdown.value, TMP_InputField.text, cantidadaUsusarios);
         usuarios.Add(persona);
+        Debug.Log("nombre " + persona.GetNombreDeUsuario() + " edad " + persona.GetEdad());
         cantidadaUsusarios++;
     }
 }
